@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAR BABAR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron', sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:black;
+  color:white;
+}
+
+/* VIDEO */
+video{
+  position:fixed;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:15px 25px;
+}
+
+.logo{
+  color:#ff6600;
+  font-weight:bold;
+}
+
+.menu a{
+  margin-left:20px;
+  text-decoration:none;
+  color:white;
+}
+
+.menu a:hover{
+  color:#ff6600;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:80px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #fff,0 0 20px #ff6600;}
+  to{ text-shadow:0 0 25px #fff,0 0 50px #ff6600;}
+}
+
+.tag{
+  margin-top:10px;
+}
+
+/* SOCIAL GLASS BOX */
+.social-box{
+  margin-top:25px;
+  padding:12px 25px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  display:flex;
+  gap:20px;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-8px); }
+}
+
+/* ICON IMAGE */
+.social-box img{
+  width:28px;
+  transition:0.3s;
+  filter:drop-shadow(0 0 10px white);
+}
+
+.social-box img:hover{
+  transform:scale(1.3);
+  filter:drop-shadow(0 0 15px #ff6600);
+}
+
+/* SECTION */
+.section{
+  padding:120px 20px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(50px);
+  transition:0.6s;
+}
+
+.section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.section h2{
+  color:#ff6600;
+  margin-bottom:20px;
+}
+
+/* SKILL BOX */
+.skill-box{
+  margin:20px auto;
+  max-width:600px;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+  animation:colorChange 5s infinite;
+}
+
+@keyframes colorChange{
+  0%{box-shadow:0 0 10px red;}
+  25%{box-shadow:0 0 10px blue;}
+  50%{box-shadow:0 0 10px purple;}
+  75%{box-shadow:0 0 10px orange;}
+  100%{box-shadow:0 0 10px red;}
+}
+
+/* PROGRESS */
+.progress{
+  width:100%;
+  height:8px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.bar{
+  height:100%;
+  width:0;
+  background:#ff6600;
+  transition:2s;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:20px;
+  font-size:12px;
+  opacity:0.7;
+}
+
+/* MUSIC */
+#music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#ff6600;
+  border:none;
+  padding:10px;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+<video autoplay muted loop playsinline>
+  <source src="./bg.mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- AUDIO -->
+<audio id="bg-music" autoplay loop muted>
+  <source src="./music.mp3">
+</audio>
+
+<button id="music-btn" onclick="toggleMusic()">🔊</button>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">WAR STUDIO</div>
+  <div class="menu">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>WAR<br>BABAR</h1>
+  <div class="tag">● EXCLUSIVE ● UNDETECTED ● ELITE SUPPORT</div>
+
+  <div class="social-box">
+    <a href="https://discord.gg/AnT7AXwB" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png">
+    </a>
+
+    <a href="https://t.me/HG_HORUS" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png">
+    </a>
+
+    <a href="https://wa.me/919186187064" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+    </a>
+
+    <a href="https://www.instagram.com/war_babar" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+    </a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <h2>ABOUT ME</h2>
+  <p>I am WAR BABAR with 3+ years experience in digital creation.</p>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <h2>MY SKILLS</h2>
+
+  <div class="skill-box">
+    <h3>Web Development</h3>
+    <p>Modern websites with smooth UI.</p>
+    <div class="progress"><div class="bar" data-width="90%"></div></div>
+  </div>
+
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <h2>MY PROJECTS</h2>
+  <p>Portfolio, UI designs and digital projects.</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  © 2026 WAR STUDIO. All Rights Reserved.
+</div>
+
+<script>
+let music=document.getElementById("bg-music");
+let started=false;
+
+document.body.addEventListener("click",()=>{
+  if(!started){
+    music.muted=false;
+    music.play();
+    started=true;
+  }
+});
+
+function toggleMusic(){
+  music.paused ? music.play() : music.pause();
+}
+
+/* scroll */
+let sections=document.querySelectorAll(".section");
+window.addEventListener("scroll",()=>{
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+
+/* progress */
+let bars=document.querySelectorAll(".bar");
+window.addEventListener("scroll",()=>{
+  bars.forEach(bar=>{
+    if(bar.getBoundingClientRect().top < window.innerHeight){
+      bar.style.width=bar.dataset.width;
+    }
+  });
+});
+</script>
+
+</body>
+</html>
